@@ -1,21 +1,44 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, X, ChevronDown, ArrowUpRight, Mail } from "lucide-react";
 
-const links = [{ id: "inicio", label: "Início" }, { id: "projetos", label: "Projetos" }, { id: "sobre", label: "Sobre" }, { id: "contato", label: "Contato" }];
+const links = [{ id: "inicio", label: "Início" }, { id: "sobre", label: "Sobre" }, { id: "projetos", label: "Projetos" }, { id: "contato", label: "Contato" }];
+const projects = ["ZapZap", "DriveSync", "GTasks"];
 
 export default function Hero() {
   const [open, setOpen] = useState(false);
+  const [projectsOpen, setProjectsOpen] = useState(false);
+  useEffect(() => {
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") { setOpen(false); setProjectsOpen(false); }
+    }
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
   return (
     <section id="inicio" className="hero relative isolate min-h-svh overflow-hidden bg-black text-white">
-      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-6 py-8 md:px-10 md:py-14">
-        <a href="#inicio" className="text-2xl font-normal tracking-wide">rtosta</a>
-        <button type="button" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)} className="grid size-11 place-items-center">
-          {open ? <X size={28} /> : <Menu size={28} />}
-        </button>
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-6 px-6 py-5 md:px-10">
+        <nav aria-label="Navegação principal" className="hidden items-center gap-8 text-sm uppercase tracking-[0.13em] lg:flex xl:gap-12">
+          {links.map(link => link.id === "projetos" ? (
+            <div key={link.id} className="relative flex items-center gap-1" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setProjectsOpen(false); }}>
+              <a href="#projetos" className="py-2 text-white/85 hover:text-white" onClick={() => setProjectsOpen(false)}>Projetos</a>
+              <button type="button" aria-label="Exibir projetos" aria-expanded={projectsOpen} aria-controls="project-menu" onClick={() => setProjectsOpen(!projectsOpen)} className="grid size-7 place-items-center"><ChevronDown size={14} /></button>
+              <div id="project-menu" hidden={!projectsOpen} className="absolute left-0 top-full min-w-44 border border-white/15 bg-black/95 p-2">
+                {projects.map(name => <a key={name} href={`#projeto-${name.toLowerCase()}`} onClick={() => setProjectsOpen(false)} className="block px-4 py-3 text-xs hover:bg-white/10">{name}</a>)}
+              </div>
+            </div>
+          ) : <a key={link.id} href={`#${link.id}`} onClick={() => setProjectsOpen(false)} className={`border-b py-2 transition-colors hover:border-white hover:text-white ${link.id === "inicio" ? "border-white text-white" : "border-transparent text-white/85"}`}>{link.label}</a>)}
+        </nav>
+        <a href="#inicio" className="text-2xl tracking-wide lg:hidden">rtosta</a>
+        <div className="ml-auto flex items-center gap-5">
+          <a href="https://github.com/rafatosta" aria-label="GitHub" className="hidden items-center gap-1 text-xs uppercase tracking-wider hover:opacity-70 sm:flex">GitHub <ArrowUpRight size={15} /></a>
+          <a href="https://www.linkedin.com/in/rafael-tosta-2006874a/" aria-label="LinkedIn" className="hidden text-xs uppercase tracking-wider hover:opacity-70 sm:block">LinkedIn</a>
+          <a href="mailto:rafa.ecomp@gmail.com" aria-label="E-mail" className="hover:opacity-70"><Mail size={19} /></a>
+          <button type="button" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} className="grid size-10 place-items-center lg:hidden">{open ? <X size={26} /> : <Menu size={26} />}</button>
+        </div>
       </header>
-      {open && <nav id="main-menu" aria-label="Navegação principal" onKeyDown={event => { if (event.key === "Escape") setOpen(false); }} className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-7 bg-black/95 text-3xl uppercase tracking-wide">
-        {links.map(link => <a key={link.id} href={`#${link.id}`} onClick={() => setOpen(false)} className="transition-opacity hover:opacity-60">{link.label}</a>)}
-      </nav>}
+      <nav id="mobile-menu" aria-label="Navegação móvel" hidden={!open} className={`absolute inset-0 z-20 flex-col items-center justify-center gap-7 bg-black/95 text-3xl uppercase tracking-wide lg:hidden ${open ? "flex" : "hidden"}`}>
+        {links.map(link => <a key={link.id} href={`#${link.id}`} onClick={() => setOpen(false)} className="hover:opacity-60">{link.label}</a>)}
+      </nav>
       <div className="hero-copy relative z-10 flex min-h-svh flex-col items-center justify-center px-6 text-center">
         <h1 className="text-[clamp(2rem,3.8vw,4rem)] font-normal uppercase leading-tight">Rafael Tosta</h1>
         <p className="mt-4 text-sm font-normal uppercase md:text-lg">Informática e Educação</p>
