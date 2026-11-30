@@ -1,3 +1,70 @@
 @import "tailwindcss";
-@plugin "flowbite-react/plugin/tailwindcss";
-@source "../.flowbite-react/class-list.json";
+@source "../src";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-ring: var(--ring);
+}
+:root {
+  --background: oklch(0.985 0.006 90);
+  --foreground: oklch(0.20 0.008 70);
+  --muted: oklch(0.94 0.007 90);
+  --muted-foreground: oklch(0.46 0.01 70);
+  --border: oklch(0.88 0.009 90);
+  --primary: oklch(0.25 0.01 70);
+  --ring: oklch(0.52 0.05 250);
+}
+.dark {
+  --background: #000;
+  --foreground: #fff;
+  --muted: oklch(0.27 0.008 70);
+  --muted-foreground: oklch(0.72 0.01 90);
+  --border: oklch(0.36 0.008 70);
+  --primary: oklch(0.95 0.006 90);
+  --ring: oklch(0.75 0.08 250);
+  color-scheme: dark;
+}
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a, button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+/* Full-bleed portrait; retain the original photograph's tonal treatment. */
+.hero {
+  min-height: max(480px, 85svh);
+  background-color: #000;
+  background-image: url('/hero.webp');
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+.hero-copy { width: 45%; min-height: max(480px, 85svh); }
+@media (max-width: 1023px) {
+  .hero, .hero-copy { min-height: 90svh; }
+}
+@media (max-width: 767px) {
+  .hero {
+    background-image: linear-gradient(to bottom, transparent 35%, rgba(0, 0, 0, .65) 70%, #000 100%), url('/hero.webp');
+    background-size: cover, auto 78%;
+    background-position: center, 88% top;
+    background-repeat: no-repeat;
+  }
+  .hero-copy {
+    width: 100%;
+    justify-content: flex-end;
+    padding-bottom: 12vh;
+  }
+}
+
+/* Keep anchor destinations clear of the fixed navigation. */
+html { scroll-padding-top: 96px; }
