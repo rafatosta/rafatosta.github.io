@@ -18,7 +18,7 @@ export default function Index() {
               <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3"><h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Projetos selecionados</h2><a href="https://github.com/rafatosta" className="inline-flex items-center gap-2 text-sm text-muted-foreground">Todos os projetos <ArrowUpRight size={16} /></a></div>
               <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
                 {projects.map(project => (
-                  <a key={project.name} href={project.url} className="group block">
+                  <a id={`projeto-${project.name.toLowerCase()}`} key={project.name} href={project.url} className="group block">
                     <div aria-hidden="true" className={`grid aspect-[16/10] place-items-center text-7xl font-semibold tracking-tighter transition-opacity group-hover:opacity-80 ${project.color}`}>{project.mark}</div>
                     <div className="mt-4 flex items-center justify-between"><h3 className="text-2xl font-semibold">{project.name}</h3><ArrowUpRight size={20} /></div>
                     <p className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">{project.category}</p>
