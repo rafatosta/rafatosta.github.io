@@ -1,109 +1,20 @@
 import profileImage from "@/assets/profile.jpg";
-/* import { Button } from "flowbite-react"; */
-import { /* ArrowDown, */ Github, Linkedin, Mail } from "lucide-react";
-import heroBg from "@/assets/hero-bg.avif";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
-function Hero() {
-
-    /* const scrollToSection = (id: string) => {
-        const element = document.getElementById(id);
-        if (element) {
-            element.scrollIntoView({ behavior: "smooth" });
-        }
-    }; */
-
-    return (
-        <section
-            id="hero"
-            className="relative min-h-screen flex items-center justify-center overflow-hidden"
-            style={{
-                backgroundImage: `url(${heroBg})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-            }}
-        >
-
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-white/85 backdrop-blur-sm"></div>
-
-            {/* Content */}
-            <div className="mx-auto px-4 relative z-10">
-                <div className="max-w-5xl mx-auto text-center">
-                    <div>
-                        {/* Profile Image */}
-                        <div className="container mb-8 flex justify-center ">
-                            <img
-                                src={profileImage}
-                                alt="Prof Rafael Tosta"
-                                className="relative w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-1 border-amber-50/20 shadow-xl/20"
-                            />
-                        </div>
-
-                        {/* Title */}
-                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-700 via-secondary to-blue-900 bg-clip-text text-transparent">
-                            Prof. Rafael Tosta
-                        </h1>
-                        {/* Subtitle */}
-                        <p className="text-xl md:text-2xl lg:text-3xl mb-4 font-light">
-                            Informática & Educação
-                        </p>
-
-                        {/* Description */}
-                        <p className="text-base md:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-                            Trabalho na área de programação, educação e inovação tecnológica, desenvolvendo pesquisas e projetos que aproximam a teoria da prática.
-                        </p>
-
-                        {/* Social Links */}
-                        <div className="flex items-center justify-center gap-4 mb-10">
-                            <a
-                                href="https://github.com/rafatosta"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-blue-800 transition-colors"
-                                aria-label="GitHub"
-                            >
-                                <Github className="w-6 h-6" />
-                            </a>
-                            <a
-                                href="https://www.linkedin.com/in/rafael-tosta-2006874a/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-blue-800 transition-colors"
-                                aria-label="LinkedIn"
-                            >
-                                <Linkedin className="w-6 h-6" />
-                            </a>
-                            <a
-                                href="mailto:rafa.ecomp@gmail.com"
-                                className="hover:text-blue-800 transition-colors"
-                                aria-label="Email"
-                            >
-                                <Mail className="w-6 h-6" />
-                            </a>
-                        </div>
-
-                        {/* CTA Buttons */}
-                        {/* <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <Button
-                                size="lg"
-                                onClick={() => scrollToSection("projetos")}
-                            >
-                                Conheça meus projetos
-                            </Button>
-                            <Button
-                                color="alternative"
-                                size="lg"
-                                onClick={() => scrollToSection("pesquisa")}
-                            >
-                                Ver publicações
-                            </Button>
-                        </div> */}
-                    </div>
-                </div>
-            </div>
-
-        </section >
-    );
+export default function Hero() {
+  return (
+    <section id="inicio" className="grid items-center gap-10 py-16 md:grid-cols-[1.4fr_1fr] md:py-24">
+      <div>
+        <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Professor · Desenvolvedor</p>
+        <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl lg:text-8xl">Rafael Tosta<span className="text-muted-foreground">.</span></h1>
+        <p className="mt-5 text-2xl tracking-tight md:text-3xl">Informática &amp; Educação</p>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">Trabalho na área de programação, educação e inovação tecnológica, desenvolvendo pesquisas e projetos que aproximam a teoria da prática.</p>
+        <div className="mt-8 flex flex-wrap gap-5">
+          <a className="inline-flex items-center gap-2 font-medium underline underline-offset-4" href="#projetos">Conheça meus projetos <ArrowDown size={17} /></a>
+          <a className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground" href="https://github.com/rafatosta">GitHub <ArrowUpRight size={17} /></a>
+        </div>
+      </div>
+      <img src={profileImage} alt="Rafael Tosta" className="aspect-[4/5] max-h-[480px] w-full object-cover object-center grayscale" />
+    </section>
+  );
 }
-
-export default Hero;
