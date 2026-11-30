@@ -41,13 +41,17 @@
 
 /* Full-bleed portrait; retain the original photograph's tonal treatment. */
 .hero {
+  min-height: max(480px, 85svh);
   background-color: #000;
   background-image: url('/hero.webp');
   background-size: cover;
   background-position: right center;
   background-repeat: no-repeat;
 }
-.hero-copy { width: 45%; }
+.hero-copy { width: 45%; min-height: max(480px, 85svh); }
+@media (max-width: 1023px) {
+  .hero, .hero-copy { min-height: 90svh; }
+}
 @media (max-width: 767px) {
   .hero {
     background-image: linear-gradient(to bottom, transparent 35%, rgba(0, 0, 0, .65) 70%, #000 100%), url('/hero.webp');
