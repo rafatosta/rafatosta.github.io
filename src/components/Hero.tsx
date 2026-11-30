@@ -7,6 +7,19 @@ const projects = ["ZapZap", "DriveSync", "GTasks"];
 export default function Hero() {
   const [open, setOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("inicio");
+  useEffect(() => {
+    function updateScroll() {
+      setScrolled(window.scrollY > 24);
+      const current = links.map(link => document.getElementById(link.id)).filter((section): section is HTMLElement => section !== null).sort((a, b) => a.offsetTop - b.offsetTop).filter(section => section.getBoundingClientRect().top <= 120).at(-1);
+      setActive(current?.id ?? "inicio");
+    }
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll);
+    return () => { window.removeEventListener("scroll", updateScroll); window.removeEventListener("resize", updateScroll); };
+  }, []);
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") { setOpen(false); setProjectsOpen(false); }
@@ -15,18 +28,19 @@ export default function Hero() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, []);
   return (
-    <section id="inicio" className="hero relative isolate min-h-svh overflow-hidden bg-black text-white">
-      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-6 px-6 py-5 md:px-10">
+    <>
+    <div className="text-white">
+      <header className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-6 px-6 py-5 transition-colors md:px-10 ${scrolled || open ? "bg-black/90 backdrop-blur-md" : "bg-black/20"}`}>
         <nav aria-label="Navegação principal" className="hidden items-center gap-8 text-sm uppercase tracking-[0.13em] lg:flex xl:gap-12">
           {links.map(link => link.id === "projetos" ? (
             <div key={link.id} className="relative flex items-center gap-1" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setProjectsOpen(false); }}>
-              <a href="#projetos" className="py-2 text-white/85 hover:text-white" onClick={() => setProjectsOpen(false)}>Projetos</a>
+              <a href="#projetos" aria-current={active === "projetos" ? "location" : undefined} className={`border-b py-2 hover:text-white ${active === "projetos" ? "border-white text-white" : "border-transparent text-white/85"}`} onClick={() => setProjectsOpen(false)}>Projetos</a>
               <button type="button" aria-label="Exibir projetos" aria-expanded={projectsOpen} aria-controls="project-menu" onClick={() => setProjectsOpen(!projectsOpen)} className="grid size-7 place-items-center"><ChevronDown size={14} /></button>
               <div id="project-menu" hidden={!projectsOpen} className="absolute left-0 top-full min-w-44 border border-white/15 bg-black/95 p-2">
                 {projects.map(name => <a key={name} href={`#projeto-${name.toLowerCase()}`} onClick={() => setProjectsOpen(false)} className="block px-4 py-3 text-xs hover:bg-white/10">{name}</a>)}
               </div>
             </div>
-          ) : <a key={link.id} href={`#${link.id}`} onClick={() => setProjectsOpen(false)} className={`border-b py-2 transition-colors hover:border-white hover:text-white ${link.id === "inicio" ? "border-white text-white" : "border-transparent text-white/85"}`}>{link.label}</a>)}
+          ) : <a key={link.id} href={`#${link.id}`} aria-current={active === link.id ? "location" : undefined} onClick={() => setProjectsOpen(false)} className={`border-b py-2 transition-colors hover:border-white hover:text-white ${link.id === active ? "border-white text-white" : "border-transparent text-white/85"}`}>{link.label}</a>)}
         </nav>
         <a href="#inicio" className="text-2xl tracking-wide lg:hidden">rtosta</a>
         <div className="ml-auto flex items-center gap-5">
@@ -36,13 +50,16 @@ export default function Hero() {
           <button type="button" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} className="grid size-10 place-items-center lg:hidden">{open ? <X size={26} /> : <Menu size={26} />}</button>
         </div>
       </header>
-      <nav id="mobile-menu" aria-label="Navegação móvel" hidden={!open} className={`absolute inset-0 z-20 flex-col items-center justify-center gap-7 bg-black/95 text-3xl uppercase tracking-wide lg:hidden ${open ? "flex" : "hidden"}`}>
+      <nav id="mobile-menu" aria-label="Navegação móvel" hidden={!open} className={`fixed inset-0 z-40 flex-col items-center justify-center gap-7 bg-black/95 text-3xl uppercase tracking-wide lg:hidden ${open ? "flex" : "hidden"}`}>
         {links.map(link => <a key={link.id} href={`#${link.id}`} onClick={() => setOpen(false)} className="hover:opacity-60">{link.label}</a>)}
       </nav>
+    </div>
+    <section id="inicio" className="hero relative isolate min-h-svh overflow-hidden bg-black text-white">
       <div className="hero-copy relative z-10 flex min-h-svh flex-col items-center justify-center px-6 text-center">
         <h1 className="text-[clamp(2rem,3.8vw,4rem)] font-normal uppercase leading-tight">Rafael Tosta</h1>
         <p className="mt-4 text-sm font-normal uppercase md:text-lg">Informática e Educação</p>
       </div>
     </section>
+    </>
   );
 }
