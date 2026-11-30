@@ -1,20 +1,27 @@
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import profileImage from "@/assets/profile.jpg";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+
+const links = [{ id: "inicio", label: "Início" }, { id: "projetos", label: "Projetos" }, { id: "sobre", label: "Sobre" }, { id: "contato", label: "Contato" }];
 
 export default function Hero() {
+  const [open, setOpen] = useState(false);
   return (
-    <section id="inicio" className="grid items-center gap-10 py-16 md:grid-cols-[1.4fr_1fr] md:py-24">
-      <div>
-        <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Professor · Desenvolvedor</p>
-        <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl lg:text-8xl">Rafael Tosta<span className="text-muted-foreground">.</span></h1>
-        <p className="mt-5 text-2xl tracking-tight md:text-3xl">Informática &amp; Educação</p>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">Trabalho na área de programação, educação e inovação tecnológica, desenvolvendo pesquisas e projetos que aproximam a teoria da prática.</p>
-        <div className="mt-8 flex flex-wrap gap-5">
-          <a className="inline-flex items-center gap-2 font-medium underline underline-offset-4" href="#projetos">Conheça meus projetos <ArrowDown size={17} /></a>
-          <a className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground" href="https://github.com/rafatosta">GitHub <ArrowUpRight size={17} /></a>
-        </div>
+    <section id="inicio" className="relative isolate min-h-svh overflow-hidden bg-black text-white">
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-6 py-8 md:px-10 md:py-14">
+        <a href="#inicio" className="text-2xl font-normal tracking-wide">rtosta</a>
+        <button type="button" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)} className="grid size-11 place-items-center">
+          {open ? <X size={28} /> : <Menu size={28} />}
+        </button>
+      </header>
+      {open && <nav id="main-menu" aria-label="Navegação principal" onKeyDown={event => { if (event.key === "Escape") setOpen(false); }} className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-7 bg-black/95 text-3xl uppercase tracking-wide">
+        {links.map(link => <a key={link.id} href={`#${link.id}`} onClick={() => setOpen(false)} className="transition-opacity hover:opacity-60">{link.label}</a>)}
+      </nav>}
+      <div className="portrait-stage" aria-hidden="true"><img src="https://github.com/rafatosta.png?size=1024" alt="" onError={event => { if (event.currentTarget.getAttribute("src") !== profileImage) event.currentTarget.src = profileImage; }} className="portrait-photo" fetchPriority="high" /></div>
+      <div className="hero-copy relative z-10 flex min-h-svh flex-col items-center justify-center px-6 text-center">
+        <h1 className="text-[clamp(2rem,3.8vw,4rem)] font-normal uppercase leading-tight">Rafael Tosta</h1>
+        <p className="mt-4 text-sm font-normal uppercase md:text-lg">Informática e Educação</p>
       </div>
-      <img src={profileImage} alt="Rafael Tosta" className="aspect-[4/5] max-h-[480px] w-full object-cover object-center grayscale" />
     </section>
   );
 }
