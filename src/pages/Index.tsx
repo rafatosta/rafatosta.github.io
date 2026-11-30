@@ -7,6 +7,16 @@ export default function Index() {
     <div className="dark">
       <div className="min-h-screen bg-background text-foreground">
         <Hero />
+        <nav aria-label="Atalhos para projetos" className="bg-white text-neutral-800">
+          <div className="mx-auto grid max-w-6xl grid-cols-3 items-center gap-2 px-4 py-3 md:gap-8 md:px-10 md:py-5">
+            {["ZapZap", "DriveSync", "GTasks"].map(name => (
+              <a key={name} href={`#projeto-${name.toLowerCase()}`} className="group flex min-w-0 flex-col items-center justify-center gap-1.5 py-1 transition-opacity hover:opacity-65 focus-visible:outline-neutral-800 sm:flex-row sm:gap-3">
+                <img src={`/projects/${name.toLowerCase()}.svg`} alt="" width={48} height={48} className="size-9 object-contain grayscale transition-[filter] group-hover:grayscale-0 md:size-12" />
+                <span className="text-xs font-medium tracking-wide sm:text-base md:text-lg">{name}</span>
+              </a>
+            ))}
+          </div>
+        </nav>
         <div className="mx-auto max-w-6xl px-6 md:px-10">
           <main>
             <Projects />
