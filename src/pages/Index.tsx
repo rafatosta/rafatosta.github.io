@@ -1,11 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
 import Hero from "../components/Hero";
 
-const projects = [
-  { name: "ZapZap", category: "Comunicação · Linux", description: "Aplicativo de desktop para WhatsApp Web no Linux.", url: "https://github.com/rafatosta/zapzap", color: "bg-neutral-900 text-neutral-200", mark: "Z" },
-  { name: "DriveSync", category: "Sincronização · Linux", description: "Cliente de sincronização de arquivos com armazenamento em nuvem.", url: "https://github.com/rafatosta/drivesync", color: "bg-neutral-900 text-neutral-200", mark: "DS" },
-  { name: "GTasks", category: "Produtividade · Linux", description: "Aplicativo de organização de tarefas integrado ao Google Tasks.", url: "https://github.com/rafatosta/gtasks", color: "bg-neutral-900 text-neutral-200", mark: "G" },
-];
+import Projects from "../components/Projects";
 
 export default function Index() {
   return (
@@ -14,19 +9,7 @@ export default function Index() {
         <Hero />
         <div className="mx-auto max-w-6xl px-6 md:px-10">
           <main>
-            <section id="projetos" className="border-t py-14 md:py-20">
-              <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3"><h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Projetos selecionados</h2><a href="https://github.com/rafatosta" className="inline-flex items-center gap-2 text-sm text-muted-foreground">Todos os projetos <ArrowUpRight size={16} /></a></div>
-              <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-                {projects.map(project => (
-                  <a id={`projeto-${project.name.toLowerCase()}`} key={project.name} href={project.url} className="group block">
-                    <div aria-hidden="true" className={`grid aspect-[16/10] place-items-center text-7xl font-semibold tracking-tighter transition-opacity group-hover:opacity-80 ${project.color}`}>{project.mark}</div>
-                    <div className="mt-4 flex items-center justify-between"><h3 className="text-2xl font-semibold">{project.name}</h3><ArrowUpRight size={20} /></div>
-                    <p className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">{project.category}</p>
-                    <p className="mt-2 text-muted-foreground">{project.description}</p>
-                  </a>
-                ))}
-              </div>
-            </section>
+            <Projects />
             <section id="sobre" className="grid gap-6 border-t py-14 md:grid-cols-2 md:py-20"><h2 className="text-3xl font-semibold tracking-tight">Sobre</h2><p className="max-w-xl text-lg leading-relaxed text-muted-foreground">Professor de Informática e desenvolvedor de software. Meu trabalho reúne educação, programação e desenvolvimento de projetos de software livre.</p></section>
             <section id="contato" className="grid gap-6 border-t py-14 md:grid-cols-2 md:py-20"><h2 className="text-3xl font-semibold tracking-tight">Contato</h2><div className="flex flex-col items-start gap-4 text-lg"><a href="mailto:rafa.ecomp@gmail.com">E-mail <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/rafael-tosta-2006874a/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/rafatosta">GitHub <span aria-hidden="true">↗</span></a></div></section>
           </main>
