@@ -54,8 +54,8 @@ export default function Hero() {
         {links.map(link => <a key={link.id} href={`#${link.id}`} onClick={() => setOpen(false)} className="hover:opacity-60">{link.label}</a>)}
       </nav>
     </div>
-    <section id="inicio" className="hero relative isolate min-h-svh overflow-hidden bg-black text-white">
-      <div className="hero-copy relative z-10 flex min-h-svh flex-col items-center justify-center px-6 text-center">
+    <section id="inicio" className="hero relative isolate overflow-hidden bg-black text-white">
+      <div className="hero-copy relative z-10 flex flex-col items-center justify-center px-6 text-center">
         <h1 className="text-[clamp(2rem,3.8vw,4rem)] font-normal uppercase leading-tight">Rafael Tosta</h1>
         <p className="mt-4 text-sm font-normal uppercase md:text-lg">Informática e Educação</p>
       </div>
