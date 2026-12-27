@@ -1,78 +1,72 @@
+import { ArrowUpRight, BookOpen, Cpu, GraduationCap, PanelsTopLeft, Shapes, Gamepad2 } from "lucide-react";
 import { useI18n } from "../i18n/useI18n";
-import type { TranslationKey } from "../i18n/translations";
-import { ArrowUpRight } from "lucide-react";
 
-type SkillGroup = { title: TranslationKey; items: string[]; translated?: TranslationKey[] };
-const skills: SkillGroup[] = [
-  { title: "skills.programming", items: ["Rust", "Python", "Java"] },
-  { title: "skills.web", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS"], translated: ["skills.api"] },
-  { title: "skills.desktop", items: ["GTK4", "Libadwaita", "Qt", "PyQt6"] },
-  { title: "skills.linux", items: ["GNOME", "Flatpak"], translated: ["skills.integration"] },
-  { title: "skills.engineering", items: ["Git", "CI/CD"], translated: ["skills.arch", "skills.sync", "skills.api", "skills.tests"] },
-  { title: "skills.ux", items: [], translated: ["skills.design", "skills.access", "skills.platform"] },
-];
+const resources = [
+  ["sim", Cpu, "https://github.com/rafatosta/simulador_so"],
+  ["web", PanelsTopLeft, "https://github.com/rafatosta/SNCT-IFBA-2024"],
+  ["craft", Shapes, "https://github.com/rafatosta/craftpy"],
+  ["game", Gamepad2, "https://rtosta.com/lear-memory-game/"],
+] as const;
 
-const research = [
-  ["research.telecom", "research.telecomText"],
-  ["research.bio", "research.bioText"],
-  ["research.web", "research.webText"],
+const papers = [
+  ["2024", "SBES", "research.craft", "10.5753/sbes.2024.3564"],
+  ["2018", "IEEE Latin America Transactions", "research.wave", "10.1109/TLA.2018.8327397"],
+  ["2015", "PLOS ONE", "research.epibot", "10.1371/journal.pone.0124786"],
 ] as const;
 
 export default function About() {
   const { t } = useI18n();
   return (
-    <section id="sobre" className="border-t py-16 md:py-24">
-      <div className="grid gap-8 md:grid-cols-[1fr_2fr] md:gap-14">
-        <h2 className="text-4xl font-normal tracking-tight md:text-5xl">{t("nav.about")}</h2>
-        <div className="space-y-5">
-          <p className="text-xl leading-relaxed text-neutral-200 md:text-2xl">{t("about.description")}</p>
-          <p className="text-lg leading-relaxed text-muted-foreground">{t("about.focus")}</p>
-          <a href="https://integra.ifba.edu.br/p/rafael-tosta-santos" className="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white">{t("about.academicLink")} <ArrowUpRight size={16} /></a>
-        </div>
-      </div>
-      <div className="mt-14 grid gap-10 border-t border-white/15 pt-10 md:grid-cols-2 md:gap-14">
+    <>
+      <section id="educacao" className="wrap split">
         <div>
-          <h3 className="text-2xl font-normal">{t("about.education")}</h3>
-          <div className="mt-6 space-y-5">
-            {(["about.master", "about.degree"] as const).map(key => (
-              <div key={key} className="border-l border-white/20 pl-4">
-                <p className="text-neutral-200">{t(key)}</p>
-                <p className="mt-1 text-sm text-muted-foreground">Universidade Estadual de Feira de Santana (UEFS)</p>
-              </div>
-            ))}
+          <h2>{t("nav.education")}</h2>
+          <p>{t("education.text")}</p>
+        </div>
+        <div className="rows">
+          {resources.map(([key, Icon, href]) => (
+            <a key={key} href={href}>
+              <Icon className="accent" size={22} />
+              <div><h3>{t(`education.${key}`)}</h3><p>{t(`education.${key}Text`)}</p></div>
+              <ArrowUpRight size={18} />
+            </a>
+          ))}
+        </div>
+      </section>
+      <section id="pesquisa" className="wrap split">
+        <div>
+          <h2>{t("nav.research")}</h2>
+          <p>{t("research.text")}</p>
+          <div className="mt-6 flex flex-wrap gap-5">
+            <a className="text-link" href="https://lattes.cnpq.br/2619459135774106">{t("research.lattes")} <ArrowUpRight size={16} /></a>
+            <a className="text-link" href="https://integra.ifba.edu.br/p/rafael-tosta-santos">{t("research.integra")} <ArrowUpRight size={16} /></a>
           </div>
         </div>
+        <div className="rows">
+          {papers.map(([year, journal, key, doi]) => (
+            <a key={doi} href={`https://doi.org/${doi}`}>
+              <span className="accent font-mono text-sm">{year}</span>
+              <div><h3>{t(key)}</h3><p>{journal}</p></div>
+              <ArrowUpRight size={18} />
+            </a>
+          ))}
+        </div>
+      </section>
+      <section id="sobre" className="wrap split">
         <div>
-          <h3 className="text-2xl font-normal">{t("about.teaching")}</h3>
-          <p className="mt-6 leading-relaxed text-muted-foreground">{t("about.teachingText")}</p>
+          <h2>{t("hero.about")}</h2>
+          <p>{t("about.text")}</p>
+          <p>{t("about.focus")}</p>
         </div>
-      </div>
-      <div className="mt-14 border-t border-white/15 pt-10">
-        <h3 className="text-2xl font-normal">{t("about.research")}</h3>
-        <div className="mt-8 grid gap-8 md:grid-cols-3">
-          {research.map(([title, description]) => (
-            <div key={title}>
-              <h4 className="text-lg font-medium text-neutral-200">{t(title)}</h4>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{t(description)}</p>
+        <div className="rows">
+          {([["about.master", GraduationCap, 2016], ["about.degree", BookOpen, 2014]] as const).map(([key, Icon, year]) =>
+            <div key={key}>
+              <Icon className="accent" size={22} />
+              <div><h3>{t(key)}</h3><p>Universidade Estadual de Feira de Santana · {year}</p></div>
             </div>
-          ))}
+          )}
         </div>
-      </div>
-      <div className="mt-14 border-t border-white/15 pt-10">
-        <h3 className="text-3xl font-normal tracking-tight">{t("skills.title")}</h3>
-        <div className="mt-8 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map(group => (
-            <div key={group.title}>
-              <h4 className="mb-4 text-sm font-medium uppercase tracking-wider text-muted-foreground">{t(group.title)}</h4>
-              <ul className="flex flex-wrap gap-2">
-                {[...group.items, ...(group.translated ?? []).map(key => t(key))].map(item => (
-                  <li key={item} className="border border-white/20 px-3 py-1.5 text-sm text-neutral-200">{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

@@ -1,34 +1,41 @@
+import { ArrowUp, ArrowUpRight, Coffee, Heart, Mail } from "lucide-react";
 import { useI18n } from "../i18n/useI18n";
-import Hero from "../components/Hero";
-
+import Hero, { Header } from "../components/Hero";
 import Projects from "../components/Projects";
 import About from "../components/About";
 
 export default function Index() {
   const { t } = useI18n();
   return (
-    <div className="dark">
-      <div className="min-h-screen bg-background text-foreground">
+    <>
+      <Header />
+      <main id="conteudo">
         <Hero />
-        <nav aria-label={t("nav.shortcuts")} className="bg-white text-neutral-800">
-          <div className="mx-auto grid max-w-6xl grid-cols-3 items-center gap-2 px-4 py-3 md:gap-8 md:px-10 md:py-5">
-            {["ZapZap", "DriveSync", "GTasks"].map(name => (
-              <a key={name} href={`#projeto-${name.toLowerCase()}`} className="group flex min-w-0 flex-col items-center justify-center gap-1.5 py-1 transition-opacity hover:opacity-65 focus-visible:outline-neutral-800 sm:flex-row sm:gap-3">
-                <img src={`/projects/${name.toLowerCase()}.svg`} alt="" width={48} height={48} className="size-9 object-contain grayscale transition-[filter] group-hover:grayscale-0 md:size-12" />
-                <span className="text-xs font-medium tracking-wide sm:text-base md:text-lg">{name}</span>
-              </a>
-            ))}
+        <Projects />
+        <About />
+        <section id="apoie" className="wrap support">
+          <div>
+            <h2>{t("support.title")}</h2>
+            <p>{t("support.text")}</p>
           </div>
-        </nav>
-        <div className="mx-auto max-w-6xl px-6 md:px-10">
-          <main>
-            <Projects />
-            <About />
-            <section id="contato" className="grid gap-6 border-t py-14 md:grid-cols-2 md:py-20"><h2 className="text-3xl font-semibold tracking-tight">{t("nav.contact")}</h2><div className="flex flex-col items-start gap-4 text-lg"><a href="mailto:rafa.ecomp@gmail.com">{t("contact.email")} <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/rafael-tosta-2006874a/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/rafatosta">GitHub <span aria-hidden="true">↗</span></a></div></section>
-          </main>
-          <footer className="flex flex-wrap justify-between gap-3 border-t py-6 text-sm text-muted-foreground"><span>© {new Date().getFullYear()} Rafael Tosta</span><div className="flex flex-wrap items-center gap-x-6 gap-y-3"><a href="https://github.com/sponsors/rafatosta" className="transition-colors hover:text-foreground">GitHub Sponsors <span aria-hidden="true">↗</span></a><a href="#inicio" className="transition-colors hover:text-foreground">{t("footer.back")} ↑</a></div></footer>
-        </div>
-      </div>
-    </div>
+          <div className="flex flex-wrap gap-3">
+            <a className="btn primary" href="https://ko-fi.com/rafaeltosta"><Coffee size={18} />Ko-fi</a>
+            <a className="btn" href="https://github.com/sponsors/rafatosta"><Heart size={17} />GitHub Sponsors</a>
+          </div>
+        </section>
+        <section id="contato" className="wrap flex flex-wrap items-center justify-between gap-8 py-20">
+          <h2>{t("nav.contact")}</h2>
+          <div className="flex flex-wrap gap-x-9 gap-y-5">
+            <a className="text-link" href="mailto:rafa.ecomp@gmail.com"><Mail size={17} />rafa.ecomp@gmail.com</a>
+            <a className="text-link" href="https://www.linkedin.com/in/rafael-tosta-2006874a/">LinkedIn <ArrowUpRight size={17} /></a>
+            <a className="text-link" href="https://github.com/rafatosta">GitHub <ArrowUpRight size={17} /></a>
+          </div>
+        </section>
+      </main>
+      <footer className="wrap flex flex-wrap justify-between gap-3 py-7 text-sm">
+        <span>© {new Date().getFullYear()} Rafael Tosta</span>
+        <a className="inline-flex items-center gap-2" href="#inicio">{t("footer.back")} <ArrowUp size={15} /></a>
+      </footer>
+    </>
   );
 }
